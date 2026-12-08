@@ -8,6 +8,17 @@ from models import Matkul
 from sqlalchemy.orm import Session
 
 with Session(engine) as db:
+    # Bagian 2 No 3: tambahkan satu mata kuliah. Dijalankan dua kali:
+    # jalankan pertama menambah dan commit; jalankan kedua menemukannya
+    # sudah ada (kode UNIQUE) sehingga tidak diduplikasi, dan data tetap
+    # ada karena sudah tersimpan di PostgreSQL, bukan di list Python.
+    if db.query(Matkul).filter(Matkul.kode == "IF25-21040").first() is None:
+        db.add(Matkul(kode="IF25-21040", nama="Rekayasa Perangkat Lunak", sks=3))
+        db.commit()
+        print("Ditambahkan: IF25-21040 - Rekayasa Perangkat Lunak (3 SKS)")
+    else:
+        print("Sudah ada: IF25-21040 - Rekayasa Perangkat Lunak (tidak diduplikasi)")
+
     matkul = (
         db.query(Matkul)
         .filter(Matkul.sks == 3)
