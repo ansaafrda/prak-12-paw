@@ -1,0 +1,15 @@
+=== stamp head (tabel sudah ada dari schema.sql) ===
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running stamp_revision  -> a448117702ce
+=== current ===
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+a448117702ce (head)
+=== history ===
+<base> -> a448117702ce (head), buat tabel matkul
+=== autogenerate ulang (harus bersih) ===
+INFO  [alembic.autogenerate.compare.tables] Detected removed table 'mahasiswa'
+INFO  [alembic.ddl.postgresql] Detected sequence named 'matkul_id_seq' as owned by integer column 'matkul(id)', assuming SERIAL and omitting
+Generating /home/hatch/workspace/prak12-work/prak-12-paw/app/alembic/versions/c2bd268ac199_cek_kosong.py ...  done
+ls: cannot access 'versions/': No such file or directory
