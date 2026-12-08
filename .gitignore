@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+app/alembic/versions/__pycache__/
+uts-api/alembic/versions/__pycache__/
+uts-web/node_modules/
+uts-web/.next/

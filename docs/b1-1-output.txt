@@ -1,0 +1,34 @@
+          List of relations
+ Schema |   Name    | Type  | Owner  
+--------+-----------+-------+--------
+ public | krs       | table | annisa
+ public | mahasiswa | table | annisa
+ public | matkul    | table | annisa
+(3 rows)
+
+ id |    nim    | nama 
+----+-----------+------
+  1 | 124140101 | Rani
+  2 | 124140102 | Bima
+  3 | 124150103 | Sari
+(3 rows)
+
+ id |    kode    |             nama             | sks 
+----+------------+------------------------------+-----
+  1 | IF25-22014 | Pengembangan Aplikasi Web    |   3
+  2 | IF25-22017 | Pengembangan Aplikasi Mobile |   3
+  3 | IF25-21012 | Basis Data                   |   3
+  4 | IF25-21020 | Jaringan Komputer            |   3
+  5 | IF25-21099 | Kerja Praktik                |   2
+(5 rows)
+
+ mahasiswa_id | matkul_id | semester 
+--------------+-----------+----------
+            1 |         1 |        3
+            1 |         2 |        3
+            1 |         3 |        3
+            2 |         1 |        3
+            2 |         4 |        3
+            3 |         3 |        3
+(6 rows)
+
