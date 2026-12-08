@@ -1,0 +1,12 @@
+ id |    nim    |     nama      
+----+-----------+---------------
+  4 | 124140121 | Annisa Afrida
+(1 row)
+
+    nim    |     nama      |    kode    |            matkul            | sks 
+-----------+---------------+------------+------------------------------+-----
+ 124140121 | Annisa Afrida | IF25-22014 | Pengembangan Aplikasi Web    |   3
+ 124140121 | Annisa Afrida | IF25-22017 | Pengembangan Aplikasi Mobile |   3
+ 124140121 | Annisa Afrida | IF25-21012 | Basis Data                   |   3
+(3 rows)
+
