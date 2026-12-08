@@ -1,0 +1,22 @@
+Bagian 4 No 3 — Website UTS memakai fetch ke API, tidak lagi localStorage
+Annisa Afrida, NIM 124140121.
+
+=== Perubahan kode (uts-web/) ===
+- KoleksiProvider.jsx (baru): useEffect fetch GET http://127.0.0.1:8001/item
+  dan GET /kategori; tambah() POST /item; hapus() DELETE /item/{id}.
+  Tidak lagi memakai useLocalStorage / koleksi.json.
+- Tambah.jsx (baru): simpan() async, menunggu POST selesai; galat API
+  (mis. 409) tampil di formulir sebelum pindah halaman.
+- Pemetaan nama: form "Makanan" -> "Makanan Utama", "tinggi" -> "sulit".
+
+=== Uji di local ===
+- Salin kedua berkas ke repo uts-paw (app/src/context/ dan app/src/pages/),
+  lalu di /tmp/uts-web-test: npm install, npm run build -> berhasil
+  (vite build, 45 modules, dist/index.html + bundle JS).
+- Bundle hasil build mengandung "127.0.0.1:8001" dan TIDAK mengandung
+  kunci localStorage lama "uts-paw-koleksi" (grep: 0).
+- vite preview di http://localhost:5173/ membalas 200.
+- CORS API resep untuk Origin http://localhost:5173:
+  HTTP 200, access-control-allow-origin: http://localhost:5173.
+  Jadi fetch dari website diizinkan browser, dan data yang tampil
+  dibaca dari PostgreSQL (12 resep), bukan dari localStorage.
