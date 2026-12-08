@@ -32,6 +32,12 @@ KODE_BG = (241, 245, 249)
 HIJAU_HDR = (34, 120, 90)
 BIRU_HDR = (30, 90, 140)
 
+# Geometri template (diukur dari Lembar Hands-on P12.pdf, LaTeX):
+# margin kiri/kanan 23 mm, lebar konten 164 mm.
+ML = 23
+CW = 164
+XR = ML + CW  # 187
+
 COMMIT = {
     "B1-1": ("2f79b13", "buat basis data krs_124140121, jalankan schema.sql dan seed.sql"),
     "B1-2": ("c785a99", "tambah Annisa Afrida ke mahasiswa dan 3 mata kuliah ke KRS"),
@@ -74,22 +80,22 @@ class PDF(FPDF):
         self.cell(0, 5, "Basis Data PostgreSQL", new_x="LMARGIN", new_y="NEXT")
         self.set_draw_color(*EMAS)
         self.set_line_width(0.4)
-        self.line(10, self.get_y(), 200, self.get_y())
+        self.line(ML, self.get_y(), XR, self.get_y())
         self.set_line_width(0.2)
         self.ln(4)
 
     def footer(self):
         self.set_y(-14)
         self.set_fill_color(*EMAS)
-        self.rect(10, self.get_y(), 190, 7, style="F")
-        self.set_xy(10, self.get_y() + 1)
+        self.rect(ML, self.get_y(), CW, 7, style="F")
+        self.set_xy(ML, self.get_y() + 1)
         self.set_font("Poppins", "", 7.5)
         self.set_text_color(*TINTA)
-        self.cell(150, 5, "Pengembangan Aplikasi Web, Teknik Informatika ITERA")
+        self.cell(124, 5, "Pengembangan Aplikasi Web, Teknik Informatika ITERA")
         self.cell(40, 5, f"Halaman {self.page_no()}", align="R")
 
     # ---------- elemen template ----------
-    def garis_dua(self, x=10, y=None):
+    def garis_dua(self, x=ML, y=None):
         y = y if y is not None else self.get_y()
         self.set_fill_color(*EMAS)
         self.rect(x, y, 22, 1.8, style="F")
@@ -99,7 +105,7 @@ class PDF(FPDF):
 
     def tingkat(self, teks):
         self.ln(4)
-        self.set_font("Poppins", "B", 16)
+        self.set_font("Poppins", "B", 17)
         self.set_text_color(63, 58, 20)
         self.cell(0, 9, teks, new_x="LMARGIN", new_y="NEXT")
         self.set_text_color(*TINTA)
@@ -122,15 +128,15 @@ class PDF(FPDF):
             self.add_page()
         y0 = self.get_y()
         self.set_draw_color(200, 200, 200)
-        self.rect(10, y0, 190, tinggi)
+        self.rect(ML, y0, CW, tinggi)
         self.set_fill_color(*TAN)
-        self.rect(10, y0, 190, 8, style="F")
-        self.set_xy(14, y0 + 1)
+        self.rect(ML, y0, CW, 8, style="F")
+        self.set_xy(ML + 4, y0 + 1)
         self.set_font("Poppins", "B", 10.5)
         self.cell(0, 6, judul, new_x="LMARGIN", new_y="NEXT")
-        self.set_xy(14, y0 + 10)
+        self.set_xy(ML + 4, y0 + 10)
         self.set_font("OpenSans", "", 10)
-        self.multi_cell(182, 5.5, pertanyaan)
+        self.multi_cell(CW - 8, 5.5, pertanyaan)
         self.set_y(y0 + tinggi + 3)
 
     def jawaban_label(self):
@@ -158,19 +164,19 @@ class PDF(FPDF):
             self.add_page()
         y0 = self.get_y()
         self.set_fill_color(*KODE_BG)
-        self.rect(10, y0, 190, h, style="F")
+        self.rect(ML, y0, CW, h, style="F")
         self.set_fill_color(*EMAS)
-        self.rect(10, y0, 1.5, h, style="F")
-        self.set_xy(14, y0 + 2)
-        self.multi_cell(182, 4.6, teks)
+        self.rect(ML, y0, 1.5, h, style="F")
+        self.set_xy(ML + 4, y0 + 2)
+        self.multi_cell(CW - 8, 4.6, teks)
         self.set_y(y0 + h + 3)
 
-    def gambar(self, nama, keterangan, lebar=170):
+    def gambar(self, nama, keterangan, lebar=150):
         path = os.path.join(DOCS, nama)
         if self.get_y() + 140 > 282 - 18:
             self.add_page()
         if os.path.exists(path):
-            self.image(path, x=(210 - lebar) / 2, w=lebar)
+            self.image(path, x=ML + (CW - lebar) / 2, w=lebar)
             self.ln(2)
             self.set_font("OpenSans", "I", 8.5)
             self.set_text_color(*ABU)
@@ -200,26 +206,38 @@ pdf = PDF()
 pdf.setup_fonts()
 pdf.alias_nb_pages()
 pdf.set_auto_page_break(auto=True, margin=18)
-pdf.set_margins(10, 12, 10)
+pdf.set_margins(ML, 12, ML)
 pdf.add_page()
 
 # ================= Halaman 1: kop + blok judul + identitas =================
-y_kop = pdf.get_y()
-pdf.image(os.path.join(DOCS, "logo-itera.png"), x=12, y=y_kop, w=19)
-pdf.image(os.path.join(DOCS, "logo-itera-gray.png"), x=179, y=y_kop, w=19)
-pdf.set_xy(35, y_kop + 5)
-pdf.set_font("Poppins", "B", 12)
-pdf.cell(140, 6, "Program Studi Teknik Informatika", align="C", new_x="LMARGIN", new_y="NEXT")
-pdf.set_x(35)
-pdf.set_font("OpenSans", "", 10)
-pdf.cell(140, 6, "Institut Teknologi Sumatera", align="C", new_x="LMARGIN", new_y="NEXT")
-pdf.set_y(y_kop + 26)
+# Kepala kecil seperti template (teks emas + garis), lalu kop prodi.
+pdf.set_y(8)
+pdf.set_font("Poppins", "B", 9)
+pdf.set_text_color(*EMAS_GELAP)
+pdf.cell(0, 5, "Lembar Hands-on Pertemuan 12  ", new_x="END")
+pdf.set_font("OpenSans", "", 9)
+pdf.set_text_color(*TINTA)
+pdf.cell(0, 5, "Basis Data PostgreSQL", new_x="LMARGIN", new_y="NEXT")
+pdf.set_draw_color(*EMAS)
+pdf.set_line_width(0.4)
+pdf.line(ML, pdf.get_y(), XR, pdf.get_y())
+pdf.set_line_width(0.2)
 
-# Blok judul hitam (template)
-x0, y0 = 10, pdf.get_y()
-h_blok = 62
+y_kop = 14
+pdf.image(os.path.join(DOCS, "logo-itera.png"), x=ML, y=y_kop, w=20)
+pdf.image(os.path.join(DOCS, "logo-diktisaintek.png"), x=164, y=13, w=23)
+pdf.set_xy(48, y_kop + 5)
+pdf.set_font("Poppins", "B", 12)
+pdf.cell(114, 6, "Program Studi Teknik Informatika", align="C", new_x="LMARGIN", new_y="NEXT")
+pdf.set_x(48)
+pdf.set_font("OpenSans", "", 10)
+pdf.cell(114, 6, "Institut Teknologi Sumatera", align="C", new_x="LMARGIN", new_y="NEXT")
+
+# Blok judul hitam (template: atas 44 mm, tinggi 57 mm)
+x0, y0 = ML, 44
+h_blok = 57
 pdf.set_fill_color(*HITAM)
-pdf.rect(x0, y0, 190, h_blok, style="F")
+pdf.rect(x0, y0, CW, h_blok, style="F")
 pdf.set_fill_color(*MERAH)
 pdf.rect(x0, y0, 3, h_blok, style="F")
 tx = x0 + 8
@@ -255,23 +273,23 @@ pdf.set_y(y0 + h_blok + 5)
 def baris_id(kunci, nilai, tebal_nilai=False):
     y = pdf.get_y()
     pdf.set_font("OpenSans", "B", 9.5)
-    pdf.set_xy(12, y)
-    pdf.cell(55, 6, kunci)
+    pdf.set_xy(ML + 2, y)
+    pdf.cell(42, 6, kunci)
     pdf.set_font("OpenSans", "B" if tebal_nilai else "", 9.5)
-    pdf.set_xy(70, y)
-    pdf.multi_cell(128, 6, nilai)
+    pdf.set_xy(ML + 47, y)
+    pdf.multi_cell(CW - 47, 6, nilai)
     y1 = pdf.get_y()
     pdf.set_draw_color(*GARIS)
-    pdf.line(10, y1, 200, y1)
+    pdf.line(ML, y1, XR, y1)
     pdf.set_y(y1 + 1)
 
 pdf.set_fill_color(*EMAS)
-pdf.rect(10, pdf.get_y(), 190, 7, style="F")
+pdf.rect(ML, pdf.get_y(), CW, 7, style="F")
 pdf.set_font("Poppins", "B", 10)
-pdf.set_xy(12, pdf.get_y() + 1)
-pdf.cell(55, 5, "Isi", align="C")
-pdf.set_x(70)
-pdf.cell(128, 5, "Keterangan", align="C")
+pdf.set_xy(ML + 2, pdf.get_y() + 1)
+pdf.cell(42, 5, "Isi", align="C")
+pdf.set_x(ML + 47)
+pdf.cell(CW - 47, 5, "Keterangan", align="C")
 pdf.set_y(pdf.get_y() + 8)
 baris_id("Nama dan NIM", "Annisa Afrida  -  124140121", tebal_nilai=True)
 baris_id("Nilai A", "digit terakhir NIM; kalau 0, pakai A = 5.        A = 1", tebal_nilai=True)
@@ -281,35 +299,33 @@ baris_id("Sub-CPMK", "12.1 Menerapkan SQL untuk membuat, mengisi, dan menghubung
 baris_id("Alat", "PostgreSQL, psql atau DBeaver, Python venv dengan FastAPI, SQLAlchemy, psycopg, dan Alembic")
 pdf.set_draw_color(*MERAH)
 pdf.set_line_width(0.7)
-pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+pdf.line(ML, pdf.get_y(), XR, pdf.get_y())
 pdf.set_line_width(0.2)
 pdf.ln(3)
 
 # ---- Kotak Aturan ----
 pdf.set_fill_color(*EMAS)
-pdf.rect(10, pdf.get_y(), 190, 7, style="F")
-pdf.set_xy(12, pdf.get_y() + 1)
+pdf.rect(ML, pdf.get_y(), CW, 7, style="F")
+pdf.set_xy(ML + 2, pdf.get_y() + 1)
 pdf.set_font("Poppins", "B", 10)
 pdf.cell(0, 5, "Aturan", new_x="LMARGIN", new_y="NEXT")
 y0 = pdf.get_y()
 pdf.set_font("OpenSans", "", 9.5)
-pdf.set_xy(14, y0 + 2)
-pdf.multi_cell(182, 5.5, "Kerjakan berurutan dari tingkat 1. Setiap jawaban disertai bukti: tangkapan layar atau kode, "
+pdf.set_xy(ML + 4, y0 + 2)
+pdf.multi_cell(CW - 8, 5.5, "Kerjakan berurutan dari tingkat 1. Setiap jawaban disertai bukti: tangkapan layar atau kode, "
                "dan satu kalimat alasan. Diskusi boleh, tetapi kode dan tulisan milik sendiri. Kalau macet lebih dari "
                "tiga menit, buka lagi slide atau modul, bukan kunci.")
 y1 = pdf.get_y() + 2
 pdf.set_fill_color(*TAN)
-pdf.rect(10, y0, 190, y1 - y0, style="F")
+pdf.rect(ML, y0, CW, y1 - y0, style="F")
 pdf.set_fill_color(*EMAS)
-pdf.rect(10, y0, 1.5, y1 - y0, style="F")
-pdf.set_xy(14, y0 + 2)
+pdf.rect(ML, y0, 1.5, y1 - y0, style="F")
+pdf.set_xy(ML + 4, y0 + 2)
 pdf.set_font("OpenSans", "", 9.5)
-pdf.multi_cell(182, 5.5, "Kerjakan berurutan dari tingkat 1. Setiap jawaban disertai bukti: tangkapan layar atau kode, "
+pdf.multi_cell(CW - 8, 5.5, "Kerjakan berurutan dari tingkat 1. Setiap jawaban disertai bukti: tangkapan layar atau kode, "
                "dan satu kalimat alasan. Diskusi boleh, tetapi kode dan tulisan milik sendiri. Kalau macet lebih dari "
                "tiga menit, buka lagi slide atau modul, bukan kunci.")
 pdf.set_y(y1 + 3)
-pdf.paragraf("Repositori latihan: " + REPO + " - satu commit per soal, daftar commit ada di akhir lembar ini. "
-             "Password basis data hanya ada di berkas .env dan tidak pernah di-commit.")
 
 # ================= Tingkat 1 =================
 pdf.tingkat("Tingkat 1, Dasar (10 menit)")
@@ -433,10 +449,10 @@ pdf.cell(0, 7, "Diagram tabel", new_x="LMARGIN", new_y="NEXT")
 if pdf.get_y() > 225:
     pdf.add_page()
 y0 = pdf.get_y() + 2
-w, h = 88, 46
+w, h = 79, 46
 for x, judul, warna, baris in [
-    (12, "kategori", BIRU_HDR, ["id SERIAL PK", "nama VARCHAR(50) UNIQUE", "deskripsi TEXT"]),
-    (110, "item", HIJAU_HDR, ["id SERIAL PK", "judul VARCHAR(100) UNIQUE", "kategori_id INT FK -> kategori.id",
+    (ML, "kategori", BIRU_HDR, ["id SERIAL PK", "nama VARCHAR(50) UNIQUE", "deskripsi TEXT"]),
+    (ML + 85, "item", HIJAU_HDR, ["id SERIAL PK", "judul VARCHAR(100) UNIQUE", "kategori_id INT FK -> kategori.id",
                                "daerah_asal VARCHAR(100)", "waktu_masak INT > 0", "tingkat_kesulitan"]),
 ]:
     pdf.set_fill_color(*warna)
@@ -477,7 +493,8 @@ pdf.paragraf("uts-web/KoleksiProvider.jsx: useEffect fetch GET /item dan GET /ka
 pdf.gambar("web-uts.png", "Gambar 3 - Tangkapan website UTS, halaman koleksi dengan 12 resep dari API.")
 pdf.subjudul("4.4 Dokumen ini")
 pdf.paragraf("Berkas ini (124140121_TUGAS3_PEMWEB.pdf) berisi tautan repo, diagram tabel, tangkapan /docs, dan bukti data setelah restart di atas. "
-             "(Tugas Bagian 4 No 4.)")
+             "Repositori latihan: " + REPO + " - satu commit per soal, daftar commit ada di bawah ini. "
+             "Password basis data hanya ada di berkas .env dan tidak pernah di-commit. (Tugas Bagian 4 No 4.)")
 
 # ---- Daftar commit (tabel) ----
 pdf.set_font("Poppins", "B", 12)
@@ -497,7 +514,7 @@ for kunci, (sha, pesan) in COMMIT.items():
     pdf.set_font("OpenSans", "", 9)
     pdf.cell(0, 5.5, pesan, new_x="LMARGIN", new_y="NEXT")
     pdf.set_draw_color(*GARIS)
-    pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+    pdf.line(ML, pdf.get_y(), XR, pdf.get_y())
 pdf.ln(3)
 pdf.set_font("OpenSans", "", 9)
 pdf.multi_cell(0, 5.5, f"Tautan lengkap tiap commit: {REPO}/commit/<sha-lengkap>. "
