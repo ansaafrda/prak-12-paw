@@ -27,7 +27,11 @@ website UTS dari https://github.com/ansaafrda/uts-paw (Resep Masakan Nusantara).
 | `124140121_TUGAS3_PEMWEB.pdf` | Laporan Bagian 4 no. 4 |
 
 Setiap soal punya commit sendiri; tautan commit tiap soal ada di jawaban
-tugas di portal.
+tugas di portal. Daftar commit: B1-1 `2f79b13`, B1-2 `c785a99`, B1-3 `6919cd7`,
+B1-4 `9fafb85`, B2-1 `2034cdf`, B2-2 `0fac6fb`, B2-3 `9b22bfe`, B2-4 `0b25dfb`,
+B3-1 `73fad53`, B3-2 `0176526`, B3-3 `2485972`, B3-4 `bf1fe3f`, B4-1 `3d7952d`,
+B4-2 `838861c`, B4-3 `a4c468f`, B4-4 `07ad035` (tautan lengkap:
+https://github.com/ansaafrda/prak-12-paw/commit/&lt;sha&gt;).
 
 ## Menjalankan
 
