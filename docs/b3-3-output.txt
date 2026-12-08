@@ -1,0 +1,60 @@
+
+=== 1. GET / ===
+{"pesan":"API KRS berjalan"}
+=== 2. GET /matkul (batas bawaan 5+A=6) ===
+[{"kode":"IF25-21012","nama":"Basis Data","sks":3,"deskripsi":null,"id":3},{"kode":"IF25-21020","nama":"Jaringan Komputer","sks":3,"deskripsi":null,"id":4},{"kode":"IF25-21040","nama":"Rekayasa Perangkat Lunak","sks":3,"deskripsi":null,"id":6},{"kode":"IF25-21099","nama":"Kerja Praktik","sks":2,"deskripsi":null,"id":5},{"kode":"IF25-22014","nama":"Pengembangan Aplikasi Web","sks":3,"deskripsi":null,"id":1},{"kode":"IF25-22017","nama":"Pengembangan Aplikasi Mobile","sks":3,"deskripsi":null,"id":2}]
+=== 3. GET /matkul?sks=3 ===
+[{"kode":"IF25-21012","nama":"Basis Data","sks":3,"deskripsi":null,"id":3},{"kode":"IF25-21020","nama":"Jaringan Komputer","sks":3,"deskripsi":null,"id":4},{"kode":"IF25-21040","nama":"Rekayasa Perangkat Lunak","sks":3,"deskripsi":null,"id":6},{"kode":"IF25-22014","nama":"Pengembangan Aplikasi Web","sks":3,"deskripsi":null,"id":1},{"kode":"IF25-22017","nama":"Pengembangan Aplikasi Mobile","sks":3,"deskripsi":null,"id":2}]
+=== 4. GET /matkul/IF25-22014 ===
+{"kode":"IF25-22014","nama":"Pengembangan Aplikasi Web","sks":3,"deskripsi":null,"id":1}
+HTTP 200
+
+=== 5. GET /matkul/IF25-99999 (404) ===
+{"detail":"Mata kuliah dengan kode IF25-99999 tidak ditemukan"}
+HTTP 404
+
+=== 6. GET /matkul?sks=tiga (422) ===
+{"detail":[{"type":"int_parsing","loc":["query","sks"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"tiga"}]}
+HTTP 422
+
+=== 7. GET /halo/Annisa ===
+{"pesan":"Halo, Annisa!"}
+=== 8. POST /matkul valid (201) ===
+{"kode":"IF25-21030","nama":"Kecerdasan Buatan","sks":3,"deskripsi":"Mata kuliah pilihan","id":8}
+HTTP 201
+
+=== 9. POST /matkul kode sudah ada (409) ===
+{"detail":"Mata kuliah dengan kode IF25-21030 sudah ada"}
+HTTP 409
+
+=== 10. POST body salah SKS 9 (422) ===
+{"detail":[{"type":"less_than_equal","loc":["body","sks"],"msg":"Input should be less than or equal to 6","input":9,"ctx":{"le":6}}]}
+HTTP 422
+
+=== 11. PUT /matkul/IF25-21030 (200) ===
+{"kode":"IF25-21030","nama":"Kecerdasan Buatan","sks":2,"deskripsi":"Mata kuliah pilihan","id":8}
+HTTP 200
+
+=== 12. PUT /matkul/IF25-99999 (404) ===
+{"detail":"Mata kuliah dengan kode IF25-99999 tidak ditemukan"}
+HTTP 404
+
+=== 13. DELETE /matkul/IF25-21030 (204) ===
+
+HTTP 204
+
+=== 14. DELETE lagi (404) ===
+{"detail":"Mata kuliah dengan kode IF25-21030 tidak ditemukan"}
+HTTP 404
+
+=== 15. GET /matkul akhir ===
+[{"kode":"IF25-21012","nama":"Basis Data","sks":3,"deskripsi":null,"id":3},{"kode":"IF25-21020","nama":"Jaringan Komputer","sks":3,"deskripsi":null,"id":4},{"kode":"IF25-21040","nama":"Rekayasa Perangkat Lunak","sks":3,"deskripsi":null,"id":6},{"kode":"IF25-21099","nama":"Kerja Praktik","sks":2,"deskripsi":null,"id":5},{"kode":"IF25-22014","nama":"Pengembangan Aplikasi Web","sks":3,"deskripsi":null,"id":1},{"kode":"IF25-22017","nama":"Pengembangan Aplikasi Mobile","sks":3,"deskripsi":null,"id":2}]
+=== 16. CORS Origin http://localhost:3000 ===
+HTTP/1.1 200 OK
+date: Tue, 08 Dec 2026 18:32:25 GMT
+server: uvicorn
+content-length: 502
+content-type: application/json
+access-control-allow-credentials: true
+access-control-allow-origin: http://localhost:3000
+vary: Origin
