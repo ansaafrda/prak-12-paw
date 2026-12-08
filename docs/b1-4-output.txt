@@ -1,0 +1,6 @@
+   mahasiswa   | total_sks 
+---------------+-----------
+ Annisa Afrida |         9
+ Rani          |         9
+(2 rows)
+
