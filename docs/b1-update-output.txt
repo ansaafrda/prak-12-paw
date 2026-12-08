@@ -1,0 +1,24 @@
+=== SEBELUM: matkul ber-SKS 3 urut nama ===
+    kode    |             nama             | sks 
+------------+------------------------------+-----
+ IF25-21012 | Basis Data                   |   3
+ IF25-21020 | Jaringan Komputer            |   3
+ IF25-22017 | Pengembangan Aplikasi Mobile |   3
+ IF25-22014 | Pengembangan Aplikasi Web    |   3
+(4 rows)
+
+=== UPDATE: SKS Jaringan Komputer 3 -> 2 ===
+UPDATE 1
+=== SESUDAH UPDATE ===
+    kode    |       nama        | sks 
+------------+-------------------+-----
+ IF25-21020 | Jaringan Komputer |   2
+(1 row)
+
+=== KEMBALIKAN KE 3 (agar data seed utuh untuk Bagian 2-3) ===
+UPDATE 1
+    kode    |       nama        | sks 
+------------+-------------------+-----
+ IF25-21020 | Jaringan Komputer |   3
+(1 row)
+
