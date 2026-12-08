@@ -1,0 +1,33 @@
+Bagian 3 No 4 — Bukti data tetap ada setelah server dimatikan dan dinyalakan lagi
+Annisa Afrida, NIM 124140121. API: app/main.py (FastAPI + SQLAlchemy + PostgreSQL).
+
+=== 1. Tambah lewat API (seperti Execute POST /matkul di /docs) ===
+POST /matkul {"kode":"IF25-21030","nama":"Kecerdasan Buatan","sks":3,"deskripsi":"Mata kuliah pilihan"}
+-> HTTP 201 {"kode":"IF25-21030","nama":"Kecerdasan Buatan","sks":3,"deskripsi":"Mata kuliah pilihan","id":9}
+
+=== 2. Cek di psql SEBELUM server dimatikan ===
+SELECT kode, nama, sks FROM matkul WHERE kode='IF25-21030';
+ IF25-21030 | Kecerdasan Buatan | 3
+(1 row)
+
+=== 3. Matikan server ===
+Server fastapi dev dihentikan; curl http://127.0.0.1:8000/ membalas connection refused.
+(Data di P11 hilang di titik ini, karena hanya di list Python.)
+
+=== 4. Nyalakan lagi, lalu GET /matkul?batas=10 ===
+[{"kode":"IF25-21012","nama":"Basis Data","sks":3,"deskripsi":null,"id":3},
+ {"kode":"IF25-21020","nama":"Jaringan Komputer","sks":3,"deskripsi":null,"id":4},
+ {"kode":"IF25-21030","nama":"Kecerdasan Buatan","sks":3,"deskripsi":"Mata kuliah pilihan","id":9},
+ {"kode":"IF25-21040","nama":"Rekayasa Perangkat Lunak","sks":3,"deskripsi":null,"id":6},
+ {"kode":"IF25-21099","nama":"Kerja Praktik","sks":2,"deskripsi":null,"id":5},
+ {"kode":"IF25-22014","nama":"Pengembangan Aplikasi Web","sks":3,"deskripsi":null,"id":1},
+ {"kode":"IF25-22017","nama":"Pengembangan Aplikasi Mobile","sks":3,"deskripsi":null,"id":2}]
+
+=== 5. Cek di psql SETELAH restart ===
+SELECT kode, nama, sks FROM matkul WHERE kode='IF25-21030';
+ IF25-21030 | Kecerdasan Buatan | 3
+(1 row)
+
+KESIMPULAN: data masih ada setelah restart, karena POST melakukan db.commit()
+ke PostgreSQL. Halaman Next.js P11 (web/ di repo prak-11-paw) tetap berjalan
+tanpa diubah, karena bentuk respons GET /matkul sama seperti sebelumnya.
