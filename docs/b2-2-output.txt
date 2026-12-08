@@ -1,0 +1,4 @@
+IF25-21012 - Basis Data (3 SKS)
+IF25-21020 - Jaringan Komputer (3 SKS)
+IF25-22017 - Pengembangan Aplikasi Mobile (3 SKS)
+IF25-22014 - Pengembangan Aplikasi Web (3 SKS)
