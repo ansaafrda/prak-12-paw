@@ -9,3 +9,12 @@ INSERT INTO krs (mahasiswa_id, matkul_id, semester)
 SELECT m.id, k.id, 3 FROM mahasiswa m, matkul k
 WHERE m.nim = '124140121'
   AND k.kode IN ('IF25-22014', 'IF25-22017', 'IF25-21012');
+
+-- Bagian 1 No 3: KRS lengkap semester 3 dengan JOIN tiga tabel
+-- (mahasiswa - krs - matkul): nama mahasiswa, nama mata kuliah, SKS.
+SELECT m.nama AS mahasiswa, k.nama AS matkul, k.sks
+FROM krs r
+JOIN mahasiswa m ON m.id = r.mahasiswa_id
+JOIN matkul k ON k.id = r.matkul_id
+WHERE r.semester = 3
+ORDER BY m.nama, k.nama;

@@ -1,0 +1,13 @@
+   mahasiswa   |            matkul            | sks 
+---------------+------------------------------+-----
+ Annisa Afrida | Basis Data                   |   3
+ Annisa Afrida | Pengembangan Aplikasi Mobile |   3
+ Annisa Afrida | Pengembangan Aplikasi Web    |   3
+ Bima          | Jaringan Komputer            |   3
+ Bima          | Pengembangan Aplikasi Web    |   3
+ Rani          | Basis Data                   |   3
+ Rani          | Pengembangan Aplikasi Mobile |   3
+ Rani          | Pengembangan Aplikasi Web    |   3
+ Sari          | Basis Data                   |   3
+(9 rows)
+
