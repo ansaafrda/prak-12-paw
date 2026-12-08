@@ -1,0 +1,47 @@
+=== GET /kategori ===
+[{"nama":"Kudapan","deskripsi":null,"id":2},{"nama":"Makanan Utama","deskripsi":null,"id":1},{"nama":"Minuman","deskripsi":null,"id":4},{"nama":"Sambal","deskripsi":null,"id":3}]
+=== GET /item (12) ===
+6 Ayam Woku | Makanan Utama | Manado, Sulawesi Utara 60 sedang
+9 Bika Ambon | Kudapan | Medan, Sumatera Utara 120 sulit
+11 Burgo | Makanan Utama | Palembang, Sumatera Selatan 45 sedang
+8 Jus Martabe | Minuman | Medan, Sumatera Utara 10 mudah
+7 Kopi Dabe | Minuman | Tidore, Maluku Utara 15 mudah
+2 Papeda | Makanan Utama | Papua dan Maluku 20 sedang
+10 Pempek | Kudapan | Palembang, Sumatera Selatan 75 sedang
+4 Rawon | Makanan Utama | Jawa Timur 120 sedang
+5 Sagu Lempeng | Kudapan | Maluku 30 sedang
+12 Sambal Terasi | Sambal | Nusantara (khas Jawa) 15 mudah
+1 Seblak | Kudapan | Bandung, Jawa Barat 25 mudah
+3 Seruit | Sambal | Lampung 45 sedang
+=== GET /item/1 ===
+{"judul":"Seblak","kategori_id":2,"daerah_asal":"Bandung, Jawa Barat","waktu_masak":25,"tingkat_kesulitan":"mudah","id":1,"kategori":"Kudapan"}
+HTTP 200
+=== GET /item/999 (404) ===
+{"detail":"Item 999 tidak ditemukan"}
+HTTP 404
+=== POST /item baru (201) ===
+{"judul":"Gudeg","kategori_id":1,"daerah_asal":"Yogyakarta","waktu_masak":90,"tingkat_kesulitan":"sedang","id":13,"kategori":"Makanan Utama"}
+HTTP 201
+=== POST duplikat (409) ===
+{"detail":"Resep Gudeg sudah ada"}
+HTTP 409
+=== POST tingkat salah (422) ===
+{"detail":[{"type":"string_too_short","loc":["body","daerah_asal"],"msg":"String should have at least 3 characters","input":"X","ctx":{"min_length":3}},{"type":"literal_error","loc":["body","tingkat_kesulitan"],"msg":"Input should be 'mudah', 'sedang' or 'sulit'","input":"gampang","ctx":{"expected":"'mudah', 'sedang' or 'sulit'"}}]}
+HTTP 422
+=== PUT /item/13 (200) ===
+{"judul":"Gudeg","kategori_id":1,"daerah_asal":"Yogyakarta, DIY","waktu_masak":95,"tingkat_kesulitan":"sedang","id":13,"kategori":"Makanan Utama"}
+HTTP 200
+=== PUT /item/999 (404) ===
+{"detail":[{"type":"string_too_short","loc":["body","judul"],"msg":"String should have at least 3 characters","input":"X","ctx":{"min_length":3}},{"type":"string_too_short","loc":["body","daerah_asal"],"msg":"String should have at least 3 characters","input":"Y","ctx":{"min_length":3}}]}
+HTTP 422
+=== DELETE /item/13 (204) ===
+
+HTTP 204
+=== DELETE lagi (404) ===
+{"detail":"Item 13 tidak ditemukan"}
+HTTP 404
+=== GET /item akhir (kembali 12) ===
+12 item
+=== PUT /item/999 body valid (404) ===
+{"detail":"Item 999 tidak ditemukan"}
+HTTP 404
